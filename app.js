@@ -1,0 +1,73 @@
+const $=s=>document.querySelector(s)
+const games=[
+ ['On Numara',80,22,10],['Şans Topu',34,5,5],
+ ['Süper Loto',60,6,6],['Çılgın Sayısal Loto',90,6,6]
+]
+let game=0, rows=[], limit, current
+const date=d=>d.split('-').reverse().join('.')
+const decimal=x=>x.toFixed(2).replace('.',',')
+const pad=n=>String(n).padStart(2,'0')
+function rank(end,size,start,count,method){
+ const stats=Array.from({length:size},(_,i)=>({n:i+1,total:0,recent:0,last:-1}))
+ for(let j=0;j<end;j++){
+  for(let k=start;k<start+count;k++){
+   const s=stats[rows[j][k]-1]
+   s.total++
+   if(j>=end-50)s.recent++
+   s.last=j
+  }
+ }
+ const score=s=>[3*s.total*Math.min(end,50)+2*s.recent*end,s.total,-s.last][method]
+ return stats.sort((a,b)=>score(b)-score(a)||a.n-b.n)
+}
+function render(){
+ const [name,size,count,picks]=games[game], method=$('select').selectedIndex
+ rows=draws[game].filter(r=>!$('input').checked||r.at(-1)==='Eşleşti')
+ const end=rows.length
+ function predict(t){
+  const main=rank(t,size,2,count,method).slice(0,picks).map(s=>s.n).sort((a,b)=>a-b)
+  if(game===1)main.push(rank(t,14,7,1,method)[0].n)
+  return main
+ }
+ document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('active',i===game);b.setAttribute('aria-pressed',i===game)})
+ $('h1').textContent=name+' tahmini'
+ const nums=predict(end)
+ current=nums.map((n,i)=>(i===picks?'+ ':'')+pad(n)).join(' ')
+ $('#balls').innerHTML=nums.map((n,i)=>i===picks?'<span class="extra">+'+n+'</span>':'<span>'+pad(n)+'</span>').join('')
+ $('#copy').textContent='Kopyala'
+ const top=rank(end,size,2,count,1).slice(0,8)
+ $('#period').textContent=end.toLocaleString('tr-TR')+' çekilişte görülme sayısı'
+ $('#chart').innerHTML=top.map(s=>'<div>'+s.total+'<u style="height:'+90*s.total/top[0].total+'px"></u>'+pad(s.n)+'</div>').join('')
+ let hits=0
+ for(let t=end-100;t<end;t++){
+  const actual=rows[t].slice(2,2+count)
+  predict(t).forEach((n,i)=>{if(i===picks?n===rows[t][7]:actual.includes(n))hits++})
+ }
+ $('#test').innerHTML='<div>Seçili yöntem <em>'+decimal(hits/100)+'</em></div><div>Rastgele seçim <em>'+decimal(picks*count/size+(game===1?1/14:0))+'</em></div>'
+ $('#info').textContent=date(rows[0][0])+' – '+date(rows.at(-1)[0])+' · '+end+' kayıt'
+ limit=end
+ $('#rows').replaceChildren()
+ more()
+}
+function more(){
+ const stop=Math.max(0,limit-10)
+ while(limit>stop){
+  const r=rows[--limit],numbers=r.slice(2,2+games[game][2]).map(pad).join('  ·  ')
+  const extra=game===1?' + '+r[7]:game===3?' &nbsp; Joker '+r[8]+(r[9]?' / SüperStar '+r[9]:''):''
+  $('#rows').insertAdjacentHTML('beforeend','<div class="row"><time>'+date(r[0])+(r.at(-1)==='İncele'?' ⚠':'')+'</time>'+numbers+extra+'</div>')
+ }
+ $('#more').hidden=!limit
+}
+games.forEach(([name],i)=>{
+ const b=document.createElement('button')
+ b.textContent=name
+ b.onclick=()=>{game=i;render()}
+ $('nav').append(b)
+})
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(current);$('#copy').textContent='Kopyalandı'}
+ catch{prompt('Kolonu kopyalayın',current)}
+}
+$('#more').onclick=more
+$('select').onchange=$('input').onchange=render
+render()

@@ -1,0 +1,22 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lotocum • Çekiliş analizi</title><link rel="stylesheet" href="style.css">
+<header><div><strong><i>✳</i> Lotocum</strong><button onclick="document.querySelector('dialog').showModal()">ⓘ &nbsp; Nasıl çalışır?</button></div></header>
+<main>
+<nav></nav>
+<section><aside aria-hidden="true"><b>7</b><b>24</b><b>9</b></aside>
+<small>● &nbsp; SIRADAKİ ÇEKİLİŞ</small><h1></h1>
+<div id="balls" aria-live="polite"></div>
+<div class="tools"><select aria-label="Tahmin yöntemi"><option>Ağırlıklı frekans</option><option>En sık çıkanlar</option><option>En uzun süredir çıkmayanlar</option></select><button id="copy">Kopyala</button></div>
+</section>
+<p>Adil çekilişlerde her kolon eşit olasılığa sahiptir. Geçmiş sonuçlar kazanma şansını artırmaz.</p>
+<div class="grid"><article><h2>En sık çıkan sayılar</h2><span id="period"></span><div id="chart"></div></article>
+<article><h2>Geçmiş performans</h2><span>Son 100 çekilişte kolon başına isabet</span><div id="test"></div><label><input type="checkbox"> Yalnızca iki kaynakta eşleşenler</label></article></div>
+<article><h2>Çekiliş arşivi</h2><span id="info"></span><div id="rows"></div><button id="more">Daha fazla göster ↓</button></article>
+<footer>Lotocum &nbsp; / &nbsp; Bağımsız istatistik projesi · 18+</footer>
+</main>
+<dialog><form method="dialog"><button style="float:right">Kapat</button></form><h2>Yöntem ve veri</h2>
+<p>Her oyun ayrı hesaplanır. Ağırlıklı yöntemde tüm geçmişin frekansı %60, son 50 çekilişin frekansı %40 etkilidir. Diğer seçenekler toplam görülme sayısını veya son görülmeden beri geçen çekiliş sayısını kullanır. Eşitlikte küçük sayı önce gelir.</p>
+<p>On Numara’da çekilen 22 sayı için 10 sayı seçilir. Şans Topu’nun +1 sayısı ayrı hesaplanır ve isabet toplamına dahildir. Joker ve SüperStar tahmine ve teste dahil edilmez.</p>
+<p>Testte her çekiliş için sadece öncesindeki kayıtlar kullanılır. Rastgele seçim ortalaması teorik beklentidir. Filtre tüm hesaplamalara uygulanır.</p>
+<p>31 Aralık 2026 tarihli sabit arşiv · <a href="https://www.lototurkiye.com">Loto Türkiye</a> ve <a href="https://www.lotobil.com">LotoBil</a>. 72 kayıtta sayılar ikinci arşivle eşleştirilemedi (⚠). Resmî doğrulama yapılmadı. Yeni sonuçlar otomatik eklenmez.</p></dialog>
+<script src="data.js"></script><script src="app.js"></script></html>
