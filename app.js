@@ -45,6 +45,7 @@ function render(){
  }
  $('#test').innerHTML='<div>Seçili yöntem <em>'+decimal(hits/100)+'</em></div><div>Rastgele seçim <em>'+decimal(picks*count/size+(game===1?1/14:0))+'</em></div>'
  $('#info').textContent=date(rows[0][0])+' – '+date(rows.at(-1)[0])+' · '+end+' kayıt'
+ showLab(rows,size,count)
  limit=end
  $('#rows').replaceChildren()
  more()
