@@ -38,18 +38,13 @@ function render(){
  const top=rank(end,size,2,count,1).slice(0,8)
  $('#period').textContent=end.toLocaleString('tr-TR')+' çekilişte görülme sayısı'
  $('#chart').innerHTML=top.map(s=>'<div>'+s.total+'<u style="height:'+90*s.total/top[0].total+'px"></u>'+pad(s.n)+'</div>').join('')
- let hits=0
- for(let t=end-100;t<end;t++){
-  const actual=rows[t].slice(2,2+count)
-  predict(t).forEach((n,i)=>{if(i===picks?n===rows[t][7]:actual.includes(n))hits++})
- }
- $('#test').innerHTML='<div>Seçili yöntem <em>'+decimal(hits/100)+'</em></div><div>Rastgele seçim <em>'+decimal(picks*count/size+(game===1?1/14:0))+'</em></div>'
  $('#info').textContent=date(rows[0][0])+' – '+date(rows.at(-1)[0])+' · '+end+' kayıt'
  showLab(rows,size,count)
  limit=end
  $('#rows').replaceChildren()
- more()
+ $('#archive').open=false
 }
+$('#archive').ontoggle=()=>{if($('#archive').open&&!$('#rows').childElementCount)more()}
 function more(){
  const stop=Math.max(0,limit-10)
  while(limit>stop){
