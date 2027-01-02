@@ -24,6 +24,18 @@ function render(){
  const [name,size,count,picks]=games[game], method=$('select').selectedIndex
  rows=draws[game].filter(r=>!$('input').checked||r.at(-1)==='Eşleşti')
  const end=rows.length
+ const cutoff=rows.at(-1)?.[0]
+ const latest=draws[game].at(-1)?.[0]
+ $('section small').textContent='●  ARŞİV SONUNA GÖRE TAHMİN'
+ let note=$('#cutoff')
+ if(!note){
+  note=document.createElement('p')
+  note.id='cutoff'
+  note.setAttribute('aria-live','polite')
+  $('#balls').after(note)
+ }
+ note.textContent='Kullanılan son çekiliş '+date(cutoff)+' · '+($('input').checked?'Yalnızca eşleşen kayıtlar':'Tüm kayıtlar')+
+  (latest!==cutoff?' · Filtre, '+date(latest)+' tarihli son kaydı dışarıda bıraktı.':'')
  function predict(t){
   const main=rank(t,size,2,count,method).slice(0,picks).map(s=>s.n).sort((a,b)=>a-b)
   if(game===1)main.push(rank(t,14,7,1,method)[0].n)
