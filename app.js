@@ -36,14 +36,18 @@ function render(){
  }
  note.textContent='Kullanılan son çekiliş '+date(cutoff)+' · '+($('input').checked?'Yalnızca eşleşen kayıtlar':'Tüm kayıtlar')+
   (latest!==cutoff?' · Filtre, '+date(latest)+' tarihli son kaydı dışarıda bıraktı.':'')
- function predict(t){
-  const main=rank(t,size,2,count,method).slice(0,picks).map(s=>s.n).sort((a,b)=>a-b)
-  if(game===1)main.push(rank(t,14,7,1,method)[0].n)
-  return main
- }
  document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('active',i===game);b.setAttribute('aria-pressed',i===game)})
  $('h1').textContent=name+' tahmini'
- const nums=predict(end)
+ const b=history32[game],rec=b.records.find(r=>!r.hits&&r.cutoff===latest&&r.target===Lotto.next(game,latest))
+ const saved=rec&&!$('input').checked
+ const now=new Date(Date.now()+10800000).toISOString()
+ const live=saved&&now.slice(0,10)<=rec.target
+ $('section small').textContent=live?'●  KAYITLI TAHMİN · '+date(rec.target):saved?'●  SONUCU BEKLENEN KAYIT · '+date(rec.target):'●  DENEME · KAYDEDİLMEDİ'
+ const w=Lotto.weights(b.records.filter(r=>r.hits))
+ const nums=saved?rec.picks[method]:Lotto.predict(game,rows,w,n=>Math.floor(Math.random()*n))[method]
+ note.textContent+=' · '+(b.status||'Otomasyon bekleniyor')
+ if(saved)note.textContent+=' · Kayıt '+new Date(rec.created).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' TSİ'
+ panel(game)
  current=nums.map((n,i)=>(i===picks?'+ ':'')+pad(n)).join(' ')
  $('#balls').innerHTML=nums.map((n,i)=>i===picks?'<span class="extra">+'+n+'</span>':'<span>'+pad(n)+'</span>').join('')
  $('#copy').textContent='Kopyala'
@@ -77,5 +81,6 @@ $('#copy').onclick=async()=>{
  catch{prompt('Kolonu kopyalayın',current)}
 }
 $('#more').onclick=more
+$('select').replaceChildren(...Lotto.names.map((n,j)=>new Option('M'+(j+1)+' · '+n,j)))
 $('select').onchange=$('input').onchange=render
 render()

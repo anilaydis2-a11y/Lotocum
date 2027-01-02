@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="logo.svg"><title>Lotocum • Çekiliş analizi</title><link rel="stylesheet" href="style.css?v=21">
+<link rel="icon" href="logo.svg"><title>Lotocum • Çekiliş analizi</title><link rel="stylesheet" href="style.css?v=32">
 <header><div><strong><img src="logo.svg" width="42" height="42" alt=""> Lotocum</strong><button onclick="document.querySelector('dialog').showModal()">ⓘ &nbsp; Nasıl çalışır?</button></div></header>
 <main>
 <nav></nav>
@@ -10,12 +10,12 @@
 <a class="jump" href="#lab">Bağıntı analizine git ↓</a></section>
 <p>Adil çekilişlerde her kolon eşit olasılığa sahiptir. Geçmiş sonuçlar kazanma şansını artırmaz.</p>
 <article><h2>En sık çıkan 8 sayı</h2><span id="period"></span><div id="chart"></div><label class="filter"><input type="checkbox"> Yalnızca iki kaynakta da eşleşen çekilişleri kullan</label></article>
-<div id="lab"></div><article><details id="archive"><summary>Çekiliş arşivi</summary><span id="info"></span><div id="rows"></div><button id="more">Daha fazla göster ↓</button></details></article>
-<footer>Lotocum &nbsp; / &nbsp; Bağımsız istatistik projesi · 18+</footer>
+<div id="performance"></div><div id="lab"></div><article><details id="archive"><summary>Çekiliş arşivi</summary><span id="info"></span><div id="rows"></div><button id="more">Daha fazla göster ↓</button></details></article>
+<footer>Lotocum v3.2 &nbsp; / &nbsp; Bağımsız istatistik projesi · 18+</footer>
 </main>
 <dialog><form method="dialog"><button style="float:right">Kapat</button></form><h2>Yöntem ve veri</h2>
 <p>Her oyun ayrı hesaplanır. Ağırlıklı yöntemde tüm geçmişin frekansı %60, son 50 çekilişin frekansı %40 etkilidir. Diğer seçenekler toplam görülme sayısını veya son görülmeden beri geçen çekiliş sayısını kullanır. Eşitlikte küçük sayı önce gelir.</p>
 <p>On Numara’da çekilen 22 sayı için 10 sayı seçilir. Şans Topu’nun +1 sayısı ayrı hesaplanır. Joker ve SüperStar tahmine dahil edilmez.</p>
-<p>Filtre tüm hesaplamalara uygulanır.</p>
-<p>31 Aralık 2026 tarihli sabit arşiv · <a href="https://www.lototurkiye.com">Loto Türkiye</a> ve <a href="https://www.lotobil.com">LotoBil</a>. 72 kayıtta sayılar ikinci arşivle eşleştirilemedi (⚠). Resmî doğrulama yapılmadı. Yeni sonuçlar otomatik eklenmez.</p></dialog>
-<script src="data.js"></script><script src="engine.js"></script><script src="analysis.js?v=21"></script><script src="app.js?v=21"></script></html>
+<p>M4 yakın tarihlere daha çok ağırlık verir (50 çekilişte yarıya iner). M5 son çekilişteki sayıların ardından çıkanları inceler. M6 rastgele kontrol, M7 ilk beş modelin ağırlıklı oylamasıdır. Eşit puanda küçük sayı seçilir. Filtre yalnızca ekrandaki denemeleri ve analizi etkiler. Kayıtlı tahminler daima tüm arşivi kullanır.</p>
+<p>İlk arşiv · 31 Aralık 2026 · <a href="https://www.lototurkiye.com">Loto Türkiye</a> ve <a href="https://www.lotobil.com">LotoBil</a>. Başlangıçta 72 kayıtta sayılar ikinci arşivle eşleştirilemedi (⚠). Resmî doğrulama yapılmadı. Otomasyon yeni sonuçları Loto Türkiye üzerinden kontrol eder (⚠).</p></dialog>
+<script src="models.js"></script><script src="history.js"></script><script src="panel.js"></script><script src="data.js"></script><script src="engine.js"></script><script src="analysis.js?v=32"></script><script src="app.js?v=32"></script></html>

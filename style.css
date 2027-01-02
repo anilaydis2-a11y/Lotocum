@@ -36,3 +36,5 @@ summary{cursor:pointer;font-weight:600;padding-top:24px}#lab .tools{flex-wrap:wr
 summary{padding:15px 0;color:#354461}details{border-top:1px solid #edf0f4}
 #archive{border:0}#archive summary{font-size:21px;padding:0}#archive[open] summary{margin-bottom:16px}
 @media(max-width:600px){.trio{gap:5px}.trio div{padding:10px 6px;font-size:12px}.trio strong{font-size:16px}.picker label{flex:1}#lab td,#lab th{padding:9px 4px;font-size:12px}.frequency th{font-size:11px!important;overflow-wrap:break-word}.frequency table{table-layout:fixed}.frequency th:first-child{width:12%}.frequency th:nth-child(2){width:16%}.frequency th:nth-child(3){width:26%}}
+.weights{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.weights span{background:#fff1f1;color:#ad1731;border-radius:10px;padding:7px 12px}#performance article>details{border:0}#performance summary{font-weight:650}#performance article>details>summary{font-size:19px;padding:0}#cutoff{max-width:65%}#performance td{font-size:13px}
+@media(max-width:820px){#cutoff{max-width:none}.tools select{max-width:70%}}
