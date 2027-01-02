@@ -1,0 +1,58 @@
+name: Lotocum 3.2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5,8,18,20,22 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: lotocum-pages
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Sonuçları kontrol et ve tahminleri kaydet
+        id: sync
+        run: |
+          node update.cjs || {
+            code=$?
+            if [ "$code" -ne 2 ]; then exit "$code"; fi
+            echo "::warning::Bazı kaynaklar gecikmiş veya okunamadı. Günlüğü kontrol edin."
+          }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js history.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Lotocum sonuç ve tahmin kaydı"
+            git push origin HEAD:main
+          fi
+          mkdir public
+          cp index.html style.css logo.svg data.js history.js app.js engine.js analysis.js panel.js models.js public/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish
